@@ -1,0 +1,19 @@
+import LeanGoldstoneDerivation
+
+#check LeanGauge.Matter.phase_variation
+#check C19Core.CoarseGraining.vectorForce_rotate
+#check C19Jeans.exact_history
+#check C19Jeans.exact_history_derivative
+#check C19Jeans.perturbed_history_exact
+#check C19Bogoliubov.two_matter_sound_speeds
+#check C19Goldstone.global_matter_phase_variation_zero
+#check C19Goldstone.static_kernel_is_phase
+#check C19Goldstone.two_classical_phase_branches
+
+#print axioms C19Goldstone.global_matter_phase_variation_zero
+#print axioms C19Goldstone.matter_phase_exact_derivative
+#print axioms C19Goldstone.chi_phase_exact_derivative
+#print axioms C19Goldstone.scaled_eigen_modal_rows
+#print axioms C19Goldstone.scaled_mode_exact_history
+#print axioms C19Goldstone.real_phase_launch_limit
+#print axioms C19Goldstone.two_classical_phase_branches
