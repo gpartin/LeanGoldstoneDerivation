@@ -11,6 +11,15 @@ This is a classical, prepared-background result. It does not establish
 spontaneous symmetry breaking in a thermodynamic limit or a quantum Goldstone
 particle.
 
+The strengthening modules prove linear spectral stability of the specified
+four-row occupied tangent for positive spatial symbols below 48: all four
+real temporal roots lie strictly inside the centered update's stable band.
+They also rule out unrestricted attraction to one prepared χ density, since
+arbitrarily close distinct exact occupied orbits keep their densities. The
+published long-wave sequence is a growing native cycle, not convergence at a
+fixed scale measured by an internal ruler. Nonlinear orbital stability and a
+fixed-scale limit remain open.
+
 See [DERIVATION.md](DERIVATION.md) for the proof gates and current status.
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)

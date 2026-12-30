@@ -82,3 +82,83 @@ infinitesimal potential identity; finite Lagrangian phase invariance is
 available in separate Noether research but is not imported at the current
 verified pin. No LeanPool submission is claimed. The current proof has fewer
 than 1,000 substantive Lean lines, so it does not meet that submission gate.
+
+## Strengthening investigation, 2026-12-29
+
+Finish line requested: (1) disturbance stability of the same occupied orbit,
+(2) its selection by exact dynamics, and (3) convergence at one fixed scale
+measured by an internal clock and ruler. These are independent gates; a
+passing Lean build of a narrower diagnostic does not mark a gate passed.
+
+Discovery: `c19.py before LeanGoldstoneDerivation` and the refreshed public
+snapshot were checked. The exact pins remain C19Core `c4cc12f`, Jeans
+`2e951cf`, and Bogoliubov `49bc04b`. Closest reusable declarations are
+`C19Jeans.positive_root_iff`, `C19Jeans.exact_history`,
+`C19Bogoliubov.seed_well_slope`, `C19Bogoliubov.acoustic_phase_speed`, and
+`C19Bogoliubov.bogoliubov_live_limit`. The last theorem changes the occupied
+background with resolution and therefore cannot be substituted for the fixed
+seed. C19Core has an operational ruler on a state with a reference wave; the
+present Jeans state has only a rotating matter component and static chi.
+
+Gate 1: prove a uniform disturbance bound for all spatial and temporal
+components of the exact linearized update, then test nonlinear orbital
+stability separately. A no-positive-real-root certificate is useful but
+insufficient. The parameter `d` in the Jeans determinant has units of inverse
+native time squared: the centered stable interval is `[-4/timeStep^2,0]`,
+not `[-4,0]`. Numerical root screening is not a proof.
+
+Gate 2: ask whether nearby exact initial histories converge to the seed
+orbit. First test the one-parameter family of nearby occupied exact histories.
+If different chi densities persist, unique local attraction is false and
+any selection theorem must restrict the conserved sector or specify an
+environmental mechanism. Do not insert damping into V3.7.
+
+Gate 3: derive the clock and ruler from the same exact occupied history and
+hold their measured separation and observation time fixed as resolution grows.
+A division by native pitch alone is a coordinate rescaling, not an internal
+fixed-scale result. The near-critical Bogoliubov limit is a separate prepared
+family and cannot silently be called the seed's continuum limit.
+
+Red-team preflight: required gates are the three above; disallowed mechanisms
+are an externally fitted restoring force, a new damping term, an imposed
+quantum particle, and a ruler not present in the evolved state. Planned live
+mechanisms are exact V3.7 histories, their full first variation, and native
+wave phase readouts. Claim boundary: formalize any obstruction as a scoped
+theorem and keep each failed gate explicitly open.
+
+### Strengthening results and gate status
+
+**Disturbance stability — partially passed.** `Spectrum.lean` uses exact
+rational sign certificates for eight determinant endpoints, then the
+intermediate value theorem to locate four separated temporal roots for every
+positive spatial symbol below 48. `Quartic.lean` proves that the determinant
+is degree at most four, so those roots exhaust its real spectrum. Every real
+root lies strictly between -1444 and 0 and has a unit-magnitude multiplier
+for the exact 1/19 centered step. This is a complete *linear spectral*
+certificate for the specified four-real-component polarized tangent. It does
+not establish a bound for arbitrary initial perturbations, the k=0 Jordan
+structure, all native vector sectors, or nonlinear orbital stability.
+
+**Dynamic selection — failed for one unique seed, with a Lean counterexample.**
+`Selection.lean` proves every neighborhood of seed χ density 144 contains a
+different exact occupied V3.7 orbit. Its χ density remains distinct at every
+tick. Consequently unrestricted convergence to that one seed is impossible.
+The action supports a family of exact occupied preparations. Selection within
+a specified conserved sector or an infinite radiative setting remains open;
+neither was added to this proof.
+
+**Fixed measured scale — not established.** `MeasuredScale.lean` proves the
+occupied seed has no independent matter reference component for the existing
+operational ruler. Relative to the nonzero occupied carrier clock, the mode
+frequency tends to zero, while the periodic cycle spans n+3 native cells and
+diverges. This verifies a long-wave/growing-box limit, not a fixed measured
+distance with spatial refinement. The Bogoliubov fixed-scale theorem changes
+the background with refinement and therefore cannot close this gate for the
+same seed. A common live background with an internal ruler and a new uniform
+convergence theorem would be required.
+
+**Claim boundary.** The three requested strengths are not jointly proved.
+No new action term, fitted coefficient, damping, or external ruler was used.
+The `research/generate_sign_certificates.py` script reproduces the rational
+endpoint certificates into a separate research file; it does not rewrite the
+proof module. Lean checks the identities directly in `Spectrum.lean`.
