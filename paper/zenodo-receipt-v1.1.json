@@ -1,0 +1,21 @@
+{
+  "old_id": 25774007,
+  "old_doi": "10.5281/zenodo.25774007",
+  "new_id": 25777391,
+  "doi": "10.5281/zenodo.25777391",
+  "conceptdoi": "10.5281/zenodo.25774006",
+  "version": "1.1",
+  "license": "cc-by-nc-nd-4.0",
+  "title": "Classical Gapless Phase Modes of an Occupied Reciprocal Cubic Lattice: A symmetry-to-gapless-mode certificate in Lean 4",
+  "files": {
+    "Goldstone-illustration.png": "8fb8064e2576d0dbb812c909a790619f",
+    "Goldstone-v1.1.tex": "aab39fda496279ed0314038e29855794",
+    "Goldstone-v1.1.pdf": "ca6626bb3dcbeda0dde1ea4e641fd75d",
+    "Goldstone-v1.1-stability.png": "19642c5deef76e8b17eebe1feb38e5e4"
+  },
+  "state": "verified_public",
+  "repo": "LeanGoldstoneDerivation",
+  "owner_pin": "f09d589af3185a4defd0c603f5ddede08e913eb8",
+  "hosted_run": "https://github.com/gpartin/LeanGoldstoneDerivation/actions/runs/52654995479",
+  "url": "https://doi.org/10.5281/zenodo.25777391"
+}
