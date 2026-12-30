@@ -14,3 +14,9 @@ particle.
 See [DERIVATION.md](DERIVATION.md) for the proof gates and current status.
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
+
+## Research preprint
+
+- [Published preprint v1.0](https://doi.org/10.5281/zenodo.25774007) and [concept DOI](https://doi.org/10.5281/zenodo.25774006).
+- [Manuscript archive](paper/README.md) and [exact owner-verified source](https://github.com/gpartin/LeanGoldstoneDerivation/tree/12a55a5de8750fd97420e2425f026f19a5b094ce).
+- This preprint reports the owner-verified classical mathematical result, not LeanPool acceptance, peer review, or experimental confirmation.
