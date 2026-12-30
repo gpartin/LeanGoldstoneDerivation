@@ -26,6 +26,7 @@ See [DERIVATION.md](DERIVATION.md) for the proof gates and current status.
 
 ## Research preprint
 
-- [Published preprint v1.0](https://doi.org/10.5281/zenodo.25774007) and [concept DOI](https://doi.org/10.5281/zenodo.25774006).
-- [Manuscript archive](paper/README.md) and [exact owner-verified source](https://github.com/gpartin/LeanGoldstoneDerivation/tree/12a55a5de8750fd97420e2425f026f19a5b094ce).
+- [Published preprint v1.1](https://doi.org/10.5281/zenodo.25777391) and [concept DOI](https://doi.org/10.5281/zenodo.25774006).
+- [Manuscript archive](paper/README.md) and [exact owner-verified source](https://github.com/gpartin/LeanGoldstoneDerivation/tree/f09d589af3185a4defd0c603f5ddede08e913eb8).
+- [Historical version 1.0](https://doi.org/10.5281/zenodo.25774007) remains available.
 - This preprint reports the owner-verified classical mathematical result, not LeanPool acceptance, peer review, or experimental confirmation.

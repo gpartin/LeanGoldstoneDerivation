@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\hypersetup{pdftitle={Classical Gapless Phase Modes of an Occupied Reciprocal Cubic Lattice},pdfauthor={Greg D. Partin}}
+\title{\textbf{Classical Gapless Phase Modes of an Occupied Reciprocal Cubic Lattice}\\[4pt]\large A symmetry-to-gapless-mode certificate in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\
+\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 29, 2026 \\ Version 1.1 (revised preprint)}
+\begin{document}
+\maketitle
+\begin{center}\color{labteal}\fbox{\textbf{PREPRINT 1.1 --- Owner proof verified; not peer reviewed}}\end{center}
+\begin{abstract}
+The classical counterpart of the Goldstone mechanism remains certified for a prepared occupied orbit of the reciprocal cubic two-field lattice action: nonzero zero-symbol phase tangents, two isolated acoustic branches with native frequency tending to zero, nonvanishing real and complex angular limits, and derivatives of exact nonlinear native histories. This version strengthens the specified four-real-component polarized tangent with four separated real temporal roots for every positive spatial symbol below 48. The quartic root-location theorem places all of its real temporal roots in the strict centered-step unit-multiplier band; this is linear spectral stability, not a uniform arbitrary-disturbance or nonlinear orbital bound. Every neighborhood of the fixed seed's substrate density contains a different admissible exact occupied background whose density remains distinct at every tick, so unrestricted unique attraction to that seed is false. The same periodic sequence grows in native cells and lacks the independent matter reference component of the existing operational ruler; it does not establish a fixed-measured-scale limit. The owner proof passed. Dynamical selection within a restricted sector, nonlinear orbital stability, fixed-scale convergence, quantum Goldstone particles, and experimental physical applicability remain open. No LeanPool submission or peer review is claimed.
+\end{abstract}
+\noindent\textbf{Keywords:} Goldstone mechanism; phase symmetry; acoustic modes; lattice dynamics; live first variation; Lean 4.
+
+\noindent\textbf{Version history.} This edition retains the classical phase-mode result of v1.0 (\href{https://doi.org/10.5281/zenodo.25774007}{DOI 10.5281/zenodo.25774007}) and adds the three scope-sensitive tests in Sections 5--7. The first edition and its exact proof pin remain unchanged.
+
+\section{Native model and prepared orbit}
+The native model has $\Psi_i,\chi_i\in\C^3$ at each cubic lattice site. Six face neighbors carry weight 2 and twelve edge neighbors weight 1. Let $D$ denote the 18 nonzero offsets and $\mathcal L$ the associated positive difference sum:
+\begin{align*}
+(\mathcal L f)_i&=\sum_{v\in D}w_v(f_i-f_{i+v}),&
+\rho_{\Psi,i}&=\norm{\Psi_i}^2,\quad \rho_{\chi,i}=\norm{\chi_i}^2,\\
+W_i&=\chi_i\times\Psi_i,&G_i&=(\mathcal L W)_i,\quad H_i=(\mathcal L\chi)_i.
+\end{align*}
+With native vacuum magnitude 19 and equal kinetic weights, the V3.7/v40.5 accelerations are
+\begin{align*}
+ A_{\Psi,i}&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+ -\frac{2}{19^2}G_i\times\overline{\chi_i},\\
+ A_{\chi,i}&=-\left[\rho_{\Psi,i}+\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+ -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i .
+\end{align*}
+The native step is $q_{m+2}=2q_{m+1}-q_m+h^2A(q_{m+1})$, with $h=1/19$ on the occupied provider orbit. The proof uses the fixed background \code{seed} with squared substrate amplitude 144, positive matter population, and a rotating matter carrier. It is a prepared solution of the native equations, not a dynamically selected vacuum, minimum or thermal equilibrium. Both fields remain live in the derivative of the exact update.
+
+\section{The exact zero-symbol phase sector}
+For an arbitrary finite state and bond index set, the global matter-phase rotation tangent satisfies
+\[
+ \operatorname{variation}(q,\operatorname{bond};
+      \operatorname{rotation}(q,1))=0.
+\]
+The theorem \code{global\_matter\_phase\_variation\_zero} obtains this from the pinned matter phase variation identity with constant unit generator. This is an infinitesimal identity for the potential; the present proof does not independently formalize finite Lagrangian phase invariance. The constant spatial profile has native symbol zero.
+
+In the rotating chart a perturbation has components
+$(u_{\Psi,r},u_{\Psi,\theta},u_{\chi,r},u_{\chi,\theta})$, with radial and angular labels for each field. The two zero-rate solutions are
+\[
+ e_{\Psi}=(0,a_\Psi,0,0),\qquad
+ e_{\chi}=(0,0,0,a_\chi),\qquad a_\Psi,a_\chi>0
+\]
+on the specified seed. The declarations \code{matter\_phase\_rows} and \code{chi\_phase\_rows} prove these constant components solve every exact live first-variation row at spatial symbol zero. Their nonzero amplitudes are proved separately. The corresponding exact derivative and update theorems connect each tangent to a derivative of a family of exact native histories.
+
+For any constant zero-symbol solution of the live rows on this background, the radial pair satisfies the coupled linear static equations. The determinant identity is
+\[
+ 2\,\operatorname{occupation}(b)\operatorname{chiRadial}(b)
+ -\operatorname{realMix}(b,0)^2=\operatorname{radialRest}(b).
+\]
+At the seed the right side is positive. Thus \code{static\_kernel\_is\_phase} forces both radial components to vanish. This excludes an accidental static radial kernel in this calculation; it is not a statement of stability for the full nonlinear system.
+
+\section{Two finite-pitch branches and the gap closure}
+The pinned Bogoliubov provider supplies simple isolated roots $s_-$ and $s_+$ of the coupled zero-pitch acoustic polynomial:
+\[
+ 0.064<s_-<0.065,\qquad 2.486<s_+<2.487.
+\]
+For periodic boxes of side $n+3$, denote the fundamental axial pitch by $p_n$, its native symbol by $k_n$, and a corresponding root by $s_n$. The isolated-root construction gives $s_n\to s$ and, eventually, an exact native acoustic root on the same occupied seed. The measured positive-branch centered-step phase frequency is
+\[
+ \omega_n=\frac{2}{h}\arcsin\left(\frac{h\sqrt{k_ns_n}}{2}\right).
+\]
+The provider proves $p_n\to0$ and $\omega_n/p_n\to\sqrt{6s}$; hence $\omega_n\to0$ without dividing the limiting conclusion by zero. The two native phase-speed intervals are
+\[
+ \sqrt{0.384}<c_-<\sqrt{0.390},\qquad
+ \sqrt{14.916}<c_+<\sqrt{14.922}.
+\]
+Their endpoints are approximately 0.619677, 0.624500 and 3.862124, 3.862900. No calibration to physical speed units is implied.
+
+\section{A nonvanishing phase direction, not only a root}
+Frequency approaching zero is insufficient: an eigenvector could vanish, or approach an unrelated direction. The proof regularizes the native complex eigenvector by the centered-step odd factor $f(k,s)$, satisfying
+\[
+ f(k,s)^2=-ks(4/h^2-ks).
+\]
+The declaration \code{scaled\_eigen\_modal\_rows} proves that the regularized vector, not just the determinant root, solves the live modal rows. Denote its four components by $v_n$. The branch certificate explicitly proves
+\[
+ v_n\longrightarrow(0,A_s,0,r_sA_s),\qquad A_s\ne0,
+\]
+where, for the fixed seed $b$,
+\[
+ A_s=\operatorname{Im}(\operatorname{carrier}(b))
+       \frac{s(4/h^2)\operatorname{regulatorGap}(b,s)}
+            {\operatorname{phaseBlock}(b,s)},\qquad
+ r_s=-\frac{a_\Psi a_\chi\,\operatorname{gamma}}
+                  {\operatorname{regulatorGap}(b,s)}.
+\]
+The formalization proves the denominators are nonzero in the relevant bands. Both radial entries vanish, but the matter angular entry does not. The separate declaration \code{real\_phase\_launch\_nonzero} rules out a vanishing real launch hidden by the complex representation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Goldstone-illustration.png}
+\caption{Original mathematical schematic of the certified limits. Left: two linear asymptotic bands $\omega\sim\sqrt{6s}\,p$ based on the proved root enclosures. No finite-pitch simulated data are shown. Right: limiting component structure; the substrate angular coefficient is branch dependent and not drawn to scale.}
+\end{figure}
+
+The modal-to-history step is explicit. For each admissible finite spatial mode, \code{scaled\_mode\_exact\_history} verifies every live tangent row, supplies the derivative at every finite elapsed step, and confirms the nonlinear centered recurrence for every launch strength. The linearized vector describes the derivative at the prepared orbit; this does not assert that a finite-amplitude nonlinear history itself follows the linear modal trajectory.
+
+
+\clearpage
+\section{The four-row linear spectral certificate}
+In v1.0, the two small-pitch acoustic branches were certified separately. The present extension examines the exact coupled live first-variation determinant on the same occupied seed for the larger native spatial-symbol interval
+\[
+ 0<k<48 .
+\]
+Here \(k\) is the native spatial symbol, not a directly measured physical wave number. The temporal parameter \(d\) has units of inverse native time squared. For time step \(h=1/19\), the strict centered-step unit-multiplier band is
+\[
+ -4/h^2 < d < 0,\qquad\text{that is,}\qquad -1444<d<0.
+\]
+The bound is not the dimensionless interval \((-4,0)\) unless the temporal variable has been rescaled by \(h^2\).
+
+Write \(P_k(d)=\operatorname{determinant}(b,k,d)\), where \(b=144\) is the fixed occupied seed. The module \code{Spectrum} proves exact rational sign identities at eight endpoints. The signs are, successively, positive/negative on \([-1200,-900]\), negative/positive on \([-700,-400]\), positive/negative on \([-3k,-2k]\), and negative/positive on \([-k/10,0]\). The proof uses rational identities valid throughout \(0<k<48\), not numerical root screening. The intermediate value theorem gives four distinct real roots \(d_1<d_2<d_3<d_4\), with
+\[
+\begin{array}{ll}
+ d_1\in[-1200,-900], & d_2\in[-700,-400],\\
+ d_3\in[-3k,-2k], & d_4\in[-k/10,0].
+\end{array}
+\]
+The strict endpoint signs exclude \(d_4=0\). These intervals are disjoint in the admitted range, and all roots are strictly inside the centered-step band.
+
+The declaration \code{determinantPoly\_degree\_le} bounds the degree of an exact polynomial representation of \(P_k\) by four; it is not identically zero, by the strict endpoint signs. The four distinct witnesses therefore exhaust its real roots. Consequently \code{all\_real\_temporal\_roots\_in\_unit\_band} proves
+\[
+ \forall d\in\mathbb R,\quad P_k(d)=0\;\Longrightarrow\; -1444<d<0
+ \quad (0<k<48).
+\]
+The corresponding declaration \code{all\_real\_temporal\_roots\_unit} certifies the exact multiplier law and \(\lvert z\rvert^2=1\) for its constructed temporal multiplier \(z=\operatorname{unitMultiplier}(d)\). In the admissible acoustic band, \code{acoustic\_mode\_component\_bounds} also bounds the four components of a selected real mode for all native ticks by the norms of its prepared complex components.
+
+This is linear spectral stability of the specified four-real-component polarized tangent at positive spatial symbol below 48. The proof does not supply a uniform bound on arbitrary initial perturbations, settle the zero-symbol Jordan structure, cover all native vector sectors, or establish nonlinear orbital stability.
+
+\section{An exact obstruction to unrestricted selection}
+A spectrum with unit-magnitude multipliers does not imply attraction to one predetermined occupied background. The new \code{Selection} module proves that the admissible background conditions hold in an open neighborhood of the seed \(b_0=144\). In particular, for every \(\varepsilon>0\) there is an admissible \(b\) such that
+\[
+ b_0<b<b_0+\varepsilon.
+\]
+For every finite native lattice in the theorem, this nearby preparation has an exact freely evolving occupied history at all native ticks. Its selected substrate component has squared norm \(b\) at every site and tick:
+\[
+ \left|\chi_{b,n}(i)_1\right|^2=b \qquad(n\in\mathbb N).
+\]
+The subscript denotes the selected polarized component in the Lean history. Because \(b\ne b_0\), this constant-in-time density cannot tend to \(b_0\). The theorem \code{no\_unique\_local\_chi\_selection} formalizes the counterexample to unrestricted local attraction to that one seed density. It neither proves nor excludes selection within a specified conserved sector or an infinite radiative setting. There is no new damping term or fitted coefficient.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Goldstone-v1.1-stability.png}
+\caption{New mathematical schematic. A and B: the four certified temporal-root intervals for \(0<k<48\), including a near-zero detail. These are root enclosures, not numerical root trajectories. C: the exact persistent density distinction for an admissible nearby occupied background \(b=144+\delta\), for sufficiently small \(\delta>0\); levels are not drawn to scale and are not experimental time-series data.}
+\end{figure}
+
+\section{A growing native box is not a fixed measured scale}
+A further strengthening test separates the original periodic large-box limit from operational spatial refinement. The existing occupied history has its independent matter reference slot identically zero, as proved by \code{occupied\_reference\_slot\_zero}; the existing independent-wave ruler is therefore not supplied by this prepared state. Its declared carrier-rate readout is positive, \(\operatorname{restRate}(b_0)>0\). Relative to that same rate the certified acoustic frequency still tends to zero:
+\[
+ \lim_{n\to\infty}
+ \frac{\omega_n}{\operatorname{restRate}(b_0)}=0.
+\]
+This is the exact theorem \code{frequency\_per\_occupied\_clock\_tends\_zero}; it is not a calibration of the rate in physical units.
+
+At the same time \code{periodic\_cycle\_cells} proves precisely
+\[
+ \frac{2\pi}{p_n}=n+3,
+ \qquad \lim_{n\to\infty}\frac{2\pi}{p_n}=+\infty.
+\]
+The periodic wave spans an increasing number of native cells. Dividing a native quantity by its pitch is not a proof of convergence at a fixed measured separation and fixed observation time. The current proof therefore certifies a growing-box long-wave limit, not physical continuum refinement at one fixed measured scale. The separate near-critical Bogoliubov fixed-scale result changes the background with refinement and cannot be substituted for this seed's missing theorem.
+
+\clearpage
+\section{Interpretation and reproducibility}
+Goldstone's original and subsequent relativistic-field-theory results concern symmetry and particle excitations under their respective assumptions \cite{goldstone1961,gsw1962}. The present result has a limited classical analogy: an infinitesimal global phase identity, zero-rate phase tangents, and live gapless branches approaching nonzero phase directions. It is not the quantum Goldstone theorem. The enlargement of periodic boxes is a long-wave limit in native lattice units; it is not a continuum refinement at fixed physical scale. The prepared orbit is not proven to arise spontaneously, and there is no assertion of a photon, electron, localized particle, or empirically established physical phase.
+
+The end declaration is \code{C19Goldstone.two\_classical\_phase\_branches}. Its \code{PhaseBranch} certificate contains both radial limits, both angular limits, nonvanishing complex and real matter components, the measured frequency limit, eventual live acoustic witnesses and actual scaled-history derivatives. The modules are \code{ZeroModes}, \code{Kernel}, \code{LongWave}, \code{ModeLimit}, and \code{Goldstone}.
+
+\paragraph{Exact verification record.}
+The original phase-mode proof is archived at \href{https://github.com/gpartin/LeanGoldstoneDerivation/tree/12a55a5de8750fd97420e2425f026f19a5b094ce}{owner revision 12a55a5d}. This edition uses the strengthened exact \href{https://github.com/gpartin/LeanGoldstoneDerivation/tree/f09d589af3185a4defd0c603f5ddede08e913eb8}{owner revision f09d589} and its \href{https://github.com/gpartin/LeanGoldstoneDerivation/actions/runs/52654995479}{successful hosted owner workflow}. The new modules are \code{Stability}, \code{Spectrum}, \code{Quartic}, \code{Selection}, and \code{MeasuredScale}. The scope audit in \href{https://github.com/gpartin/LeanGoldstoneDerivation/blob/f09d589af3185a4defd0c603f5ddede08e913eb8/DERIVATION.md}{DERIVATION.md} records the separate gate statuses. Pinned providers are C19Core \code{c4cc12f3}, LeanJeansDerivation \code{2e951cf3}, and LeanBogoliubovDerivation \code{49bc04b5}; full dependency hashes are in the lockfile and accompanying manifest. The project uses Lean 4.36.0. The audit checks eleven axiom reports against standard permitted axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}. Workspace integration is recorded in \href{https://github.com/gpartin/C19Workspace/pull/77}{PR \#77} for v1.0 and \href{https://github.com/gpartin/C19Workspace/pull/80}{PR \#80} for the strengthened owner pin. This is owner-verified mathematics inside the proposed model, not peer review. No LeanPool submission or acceptance is claimed.
+
+\section*{Declarations}
+AI assistance: ChatGPT and Codex assisted with drafting and formalization. This manuscript and the original illustrations are released under \href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{CC BY-NC-ND 4.0}; software license remains MIT. The base paper remains archived at its v1.0 DOI; the revised edition uses that same concept DOI family, 10.5281/zenodo.25774006.
+
+\begin{thebibliography}{9}
+\bibitem{goldstone1961} J. Goldstone, Field theories with Superconductor solutions, \emph{Il Nuovo Cimento} 19 (1961), 154--164. \href{https://doi.org/10.1007/BF02812722}{doi:10.1007/BF02812722}.
+\bibitem{gsw1962} J. Goldstone, A. Salam and S. Weinberg, Broken Symmetries, \emph{Physical Review} 127 (1962), 965--970. \href{https://doi.org/10.1103/PhysRev.127.965}{doi:10.1103/PhysRev.127.965}.
+\bibitem{native} Greg D. Partin, \href{https://github.com/gpartin/LeanGoldstoneDerivation/tree/12a55a5de8750fd97420e2425f026f19a5b094ce}{LeanGoldstoneDerivation, exact source revision}, 2026.
+\bibitem{revision} Greg D. Partin, \href{https://github.com/gpartin/LeanGoldstoneDerivation/tree/f09d589af3185a4defd0c603f5ddede08e913eb8}{LeanGoldstoneDerivation, strengthened exact source}, 2026.
+\bibitem{provider} Greg D. Partin, \href{https://github.com/gpartin/LeanBogoliubovDerivation/tree/49bc04b5bfc5b7b417d068f0439aea312151efdf}{LeanBogoliubovDerivation, exact provider source}, 2026.
+\end{thebibliography}
+\end{document}
+
