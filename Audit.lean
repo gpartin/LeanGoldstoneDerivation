@@ -9,6 +9,11 @@ import LeanGoldstoneDerivation
 #check C19Goldstone.global_matter_phase_variation_zero
 #check C19Goldstone.static_kernel_is_phase
 #check C19Goldstone.two_classical_phase_branches
+#check C19Goldstone.all_real_temporal_roots_in_unit_band
+#check C19Goldstone.all_real_temporal_roots_unit
+#check C19Goldstone.no_unique_local_chi_selection
+#check C19Goldstone.frequency_per_occupied_clock_tends_zero
+#check C19Goldstone.periodic_cycle_cells_diverge
 
 #print axioms C19Goldstone.global_matter_phase_variation_zero
 #print axioms C19Goldstone.matter_phase_exact_derivative
@@ -17,3 +22,7 @@ import LeanGoldstoneDerivation
 #print axioms C19Goldstone.scaled_mode_exact_history
 #print axioms C19Goldstone.real_phase_launch_limit
 #print axioms C19Goldstone.two_classical_phase_branches
+#print axioms C19Goldstone.all_real_temporal_roots_unit
+#print axioms C19Goldstone.no_unique_local_chi_selection
+#print axioms C19Goldstone.frequency_per_occupied_clock_tends_zero
+#print axioms C19Goldstone.periodic_cycle_cells_diverge
