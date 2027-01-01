@@ -30,3 +30,9 @@ See [DERIVATION.md](DERIVATION.md) for the proof gates and current status.
 - [Manuscript archive](paper/README.md) and [exact owner-verified source](https://github.com/gpartin/LeanGoldstoneDerivation/tree/f09d589af3185a4defd0c603f5ddede08e913eb8).
 - [Historical version 1.0](https://doi.org/10.5281/zenodo.25774007) remains available.
 - This preprint reports the owner-verified classical mathematical result, not LeanPool acceptance, peer review, or experimental confirmation.
+
+## Accepted downstream formalization
+
+- [LeanPool #1813](https://github.com/LeanPool/lean-pool/pull/1813), merged January 1, 2027 (UTC).
+- [Immutable accepted source](https://github.com/LeanPool/lean-pool/tree/1eabf8fc23090233056123384c2d39c25e39664f/LeanPool/C19Goldstone) and [exact owner source at submission](https://github.com/gpartin/LeanGoldstoneDerivation/tree/e57581e88807c57e4f5d9735671dd72531716955).
+- The accepted result proves classical phase modes on a prepared occupied background, scoped linear spectral stability and a growing native cycle. It does not establish selection of one seed, nonlinear orbital stability, fixed measured-scale convergence, a quantum Goldstone particle, physics journal peer review, or empirical validation. The historical v1.1 manuscript remains unchanged.

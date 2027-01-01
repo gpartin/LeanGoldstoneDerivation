@@ -162,3 +162,7 @@ No new action term, fitted coefficient, damping, or external ruler was used.
 The `research/generate_sign_certificates.py` script reproduces the rational
 endpoint certificates into a separate research file; it does not rewrite the
 proof module. Lean checks the identities directly in `Spectrum.lean`.
+
+## Downstream LeanPool acceptance and owner parity
+
+LeanPool #1813 merged at `1eabf8fc23090233056123384c2d39c25e39664f` on January 1, 2027 UTC, from the signed submitted port and owner pin `e57581e88807c57e4f5d9735671dd72531716955`. The accepted port made explicit the two branch proof goals and four quartic root proof goals. Its two exact-history zero-mode derivative theorems omit an unnecessary `Fintype Site` assumption: the pinned Jeans provider's `exact_history_derivative` does not require finite sites. The separate exact native update theorems retain their finite-site hypotheses. These compatible changes do not alter the action, prepared background, physics claim, historical v1.1 manuscript, or pinned dependencies.
